@@ -1,16 +1,11 @@
-# Cookies From Browser (`-b/--cookies-from-browser`)
+# Cookies From Browser
 
-Every site's `info`/`download` accepts this as an alternative to
-`-c/--cookies` — instead of exporting a cookies.txt file by hand, it reads
-cookies directly out of a browser that's already installed and logged in:
-
-```
-python3 -m downstream download <url> -b chrome
-python3 -m downstream download <url> -b firefox:default-release
-```
-
-Same `BROWSER[+KEYRING][:PROFILE][::CONTAINER]` syntax as yt-dlp's own
-`--cookies-from-browser` flag (chrome/chromium/edge/firefox/safari/brave/
+Instead of exporting a cookies.txt file by hand, DownStream can read
+cookies directly out of a browser that's already installed and logged in
+— the GUI does this automatically (see below); on the API side (used by
+both the GUI itself and `--remote`), a browser is identified with the
+same `BROWSER[+KEYRING][:PROFILE][::CONTAINER]` syntax yt-dlp's own
+`--cookies-from-browser` uses (chrome/chromium/edge/firefox/safari/brave/
 opera/vivaldi/whale, optionally `+KEYRING` for Linux Chromium decryption,
 `:PROFILE` for a specific browser profile, `::CONTAINER` for a specific
 Firefox container) — parsed with yt-dlp's own regex for it rather than
@@ -20,8 +15,7 @@ One thing to know if the browser is Chromium-based and actively running:
 yt-dlp copies the cookie database before reading it, so this generally
 works fine even with the browser open, but decryption on Windows can be
 less reliable than on Linux/Mac for Chromium browsers specifically — if it
-gives you trouble there, `-c/--cookies` (or the upload option below) is
-the fallback.
+gives you trouble there, the upload option below is the fallback.
 
 ## The GUI auto-detects this for you
 
