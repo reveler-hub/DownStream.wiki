@@ -1,5 +1,11 @@
 # Twitch (`Downloaders/twitch/`)
 
+Everything below is the command-line form of this — most of it useful to
+know either way (limitations, what a cancelled download does), but if
+you're using the [GUI](GUI-Guide), the flags below are just the New Job
+form's fields (Quality, Output directory, Concurrent fragments, Cookies)
+and you don't need any of this to actually download something.
+
 ```
 python3 -m downstream info <twitch-url> [-c COOKIES]
 python3 -m downstream download <twitch-url> [-o DIR] [-q QUALITY] [-N N] [-c COOKIES] [--chapter N]

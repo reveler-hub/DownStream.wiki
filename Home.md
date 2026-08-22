@@ -1,9 +1,11 @@
 # DownStream Wiki
 
-DownStream is a multi-site video downloader. `downstream` is a thin core
-that looks at a URL, figures out which site it belongs to, and hands off
-entirely to that site's own downloader — Twitch, YouTube, and Kick are
-implemented so far, all built on top of `yt-dlp`. See the
+DownStream is a multi-site video downloader with a browser GUI, for
+Twitch, YouTube, and Kick — built on `yt-dlp` under the hood, but the
+GUI is the point (and `--remote`, for running it headless on a NAS/SBC
+controlled from a GUI elsewhere). Each site's downloader is also directly
+callable from the command line if you want to script something, but
+that's a secondary use — see the
 [README](https://github.com/reveler-hub/DownStream#readme) for setup and
 a quick-start.
 
