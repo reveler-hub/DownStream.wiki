@@ -33,9 +33,12 @@ POST /jobs/<job_id>/cancel
 ```
 
 `options` is passed straight through as keyword arguments to the matched
-site's `get_video_info`/`download_video` — same passthrough principle as
-the CLI, so e.g. Twitch's `options` can include `quality`, `chapter`,
-`output_dir`, `cookies`, `concurrent_fragments`. Downloads run in a
+site's `get_video_info`/`download_video` — this server doesn't know or
+care what any site's specific options are, so e.g. Twitch's `options` can
+include `quality`, `chapter`, `output_dir`, `cookies`,
+`concurrent_fragments`, while Instagram's has no `quality`/`chapter`/
+`concurrent_fragments` at all; any option a given site's function doesn't
+accept is silently dropped rather than raising. Downloads run in a
 background thread per job; poll `GET /jobs/<job_id>` for live progress
 (byte/percent for a normal download, segment count then `encoding` for
 `--chapter`) until `status` is `done`, `error`, or `cancelled`.

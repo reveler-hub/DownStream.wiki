@@ -39,14 +39,16 @@ needed — all before you commit to downloading anything.
   target machine looks most recently signed in; falls back to a manual
   file upload if none is found. See [Cookies From Browser](Cookies-From-Browser).
 - **Auto Watch** — check this instead of downloading once. *Only works for
-  channel links.* See [Auto Watch](Auto-Watch) for what happens next — the
-  button itself relabels to **Watch** while this is checked, since it's a
-  genuinely different action from a one-off download.
+  channel links* (Twitch/YouTube/Kick — hidden entirely for an Instagram
+  link, which has no channel/live concept). See [Auto Watch](Auto-Watch)
+  for what happens next — the button itself relabels to **Watch** while
+  this is checked, since it's a genuinely different action from a one-off
+  download.
 
 ## Jobs
 
-Every site gets its own column (Twitch / YouTube / Kick), sorted newest
-first. A card shows:
+Every site gets its own column (Twitch / YouTube / Kick / Instagram),
+sorted newest first. A card shows:
 
 - **Watching — `<status>`** — a channel currently being auto-watched
   (checking/offline/live/downloading/error), with an **Auto** toggle and a
@@ -55,7 +57,10 @@ first. A card shows:
   now lives on this one Jobs view.
 - **Download — Running** — a real download in progress, with a **Cancel**
   button.
-- **Download — Done** — finished, with **Saved to: `<path>`**.
+- **Download — Done** — finished, with **Saved to: `<path>`** (an
+  Instagram story-tray download can save several files in one job — see
+  [Instagram](Instagram) — so its card can show more than one **Saved
+  to:** line).
 - **Download — Cancelled** — you (or the site's own failure handling)
   stopped it. If any real footage had already been captured, DownStream
   salvages it rather than leaving a stray temp file behind — see
@@ -86,6 +91,11 @@ or audio with no picture, rather than nothing) — its filename keeps a
 complete download. Either way, temp files that never got any real data
 are just cleaned up.
 
+Instagram downloads never go through `ffmpeg` at all — every item goes
+through yt-dlp's own regular fragment downloader, the same as a Twitch/
+Kick VOD or clip — so there's no salvage here either: a cancelled item's
+leftover `.part` file is just left as-is.
+
 ## Filenames
 
 A finished (or salvaged) download's file is named after the video's
@@ -98,3 +108,9 @@ actually finished. If a clean name would collide with a *different*
 already-existing file — most likely an earlier, different recording of
 the same live channel, which shares the exact same title by design — the
 id is kept instead of overwriting it.
+
+Instagram is the one exception to this whole scheme — see
+[Instagram § Filenames](Instagram#filenames): it uses the uploader's name
+instead of the title by default (Instagram synthesizes a generic "Video
+by `<user>`" title for most posts/stories), and a collision there gets a
+plain `(2)`, `(3)`, ... counter instead of the video id.

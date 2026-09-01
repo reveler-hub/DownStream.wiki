@@ -1,5 +1,11 @@
 # Cookies From Browser
 
+This page mostly describes YouTube's cookie requirement, but the same
+mechanism is what Instagram needs too — more so, in fact: Instagram can
+login-wall even a plain public post's metadata lookup, not just the
+actual download, and stories have no public path at all. See
+[Instagram](Instagram) for specifics.
+
 Instead of exporting a cookies.txt file by hand, DownStream can read
 cookies directly out of a browser that's already installed and logged in
 — the GUI does this automatically (see below); on the API side (used by

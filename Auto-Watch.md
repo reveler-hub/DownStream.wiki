@@ -9,7 +9,10 @@ There's no separate "watched channels" page — add a watch straight from
 **New Job**: paste the channel's URL, check **Auto Watch**, and submit
 (the button relabels to **Watch** while the box is checked, since this
 registers a standing watch instead of downloading once). It only makes
-sense for channel links.
+sense for channel links — Twitch, YouTube, and Kick only; Instagram has
+no channel/live concept at all, so the GUI hides the Auto Watch checkbox
+entirely for an Instagram link rather than offering something that would
+just silently never trigger.
 
 Every watched channel then shows up on the **Jobs** page, in that site's
 column, as a **Watching — `<status>`** card (checking / offline / live /
