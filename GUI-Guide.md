@@ -73,6 +73,15 @@ it in this browser (via `localStorage`), it doesn't touch the server's
 job history, so it won't come back on reload but also isn't actually
 deleted from the server's records.
 
+### Errors
+
+A **Download — Error** card shows exactly what went wrong, in plain
+text — usually the underlying error from `yt-dlp` or the site itself,
+not a DownStream-specific message. See
+[Troubleshooting](Troubleshooting) for the common causes (cookie/
+login-wall failures, a missing `deno`/`ffmpeg`/`curl_cffi`) and how to
+tell them apart.
+
 ### Cancelling mid-download
 
 Twitch and Kick live captures are handed to `ffmpeg` as one process — on

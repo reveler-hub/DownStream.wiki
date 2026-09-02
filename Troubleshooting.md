@@ -1,7 +1,7 @@
 # Troubleshooting
 
 The Jobs page shows what went wrong in plain text (see
-[GUI Guide § Download — Error](GUI-Guide)) — that error is almost always
+[GUI Guide § Errors](GUI-Guide#errors)) — that error is almost always
 one of the two categories below: a site login-walling you, or a missing
 external dependency. This page covers both, plus how to tell them apart.
 
