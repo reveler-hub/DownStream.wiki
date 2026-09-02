@@ -32,3 +32,5 @@ auto-watch feature.
   moment it goes live
 - **[Architecture](Architecture)** — module layout, and ideas worth
   borrowing from other tools
+- **[Troubleshooting](Troubleshooting)** — cookie/login-wall errors, and
+  missing `deno`/`ffmpeg`/`curl_cffi`
